@@ -16,6 +16,6 @@ WORKDIR /root/
 
 COPY --from=builder /app/main .
 
-EXPOSE 8085
+EXPOSE 50051
 
 CMD ["./main"]
