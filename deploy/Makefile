@@ -1,18 +1,39 @@
-# LIB ?= github.com/sudo-odner/minor-shared
+COMPOSE ?= sudo docker compose
+
 SERVICES := $(shell find .. -mindepth 2 -name "go.mod" -exec dirname {} \;)
 
-.PHONY: build stop log all update $(SERVICES)
-	
+.PHONY: up build rebuild recreate down clean logs log all update $(SERVICES)
+
+up:
+	$(COMPOSE) up -d
+
 build:
-	sudo docker-compose up -d --build
-	
-stop:
-	sudo docker-compose down -v
+	$(COMPOSE) build
 
-service ?= *
+rebuild:
+	$(COMPOSE) up -d --build
 
+recreate:
+	$(COMPOSE) up -d --build --renew-anon-volumes
+
+build-%:
+	$(COMPOSE) build $*
+
+up-%:
+	$(COMPOSE) up -d --build $*
+
+down:
+	$(COMPOSE) down
+
+clean:
+	$(COMPOSE) down -v
+
+logs:
+	$(COMPOSE) logs -f
+
+# make log service=auth-service
 log:
-	docker compose logs -f $(service)
+	$(COMPOSE) logs -f $(service)
 
 all: update
 
@@ -20,7 +41,5 @@ update: $(SERVICES)
 
 $(SERVICES):
 	@echo "---------------------------------------------------"
-	# @echo "Updating $(LIB) to $(VERSION) in $@..."
-	 # && go get $(LIB) 
 	@cd $@ && go get -u ./...
 	@echo "Done for $@"
