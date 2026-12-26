@@ -1,18 +1,11 @@
-FROM node:20-alpine
+# syntax=docker/dockerfile:1
 
+FROM node:24-alpine AS deps
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,id=npm,target=/root/.npm \
+    npm ci --no-audit --no-fund --prefer-offline
 
-# Копируем файлы зависимостей
-COPY package*.json ./
-
-# Устанавливаем зависимости
-RUN npm install
-
-# Копируем всё остальное
-COPY . .
-
-# Открываем порт Vite
+FROM deps AS dev
 EXPOSE 5173
-
-# Запускаем с флагом --host, чтобы Vite слушал внешние подключения (от Traefik)
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
