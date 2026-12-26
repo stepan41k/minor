@@ -1,21 +1,20 @@
+# syntax=docker/dockerfile:1
 FROM golang:1.26.0-alpine AS builder
 
 WORKDIR /app
 
-COPY go.mod go.sum ./
-
-RUN go mod download
-
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o main cmd/gateway/main.go
+RUN --mount=type=cache,id=go-mod,target=/go/pkg/mod \
+    --mount=type=cache,id=go-build,target=/root/.cache/go-build \
+    GOTOOLCHAIN=local CGO_ENABLED=0 GOOS=linux \
+    go build -trimpath -ldflags="-s -w" -o main cmd/gateway/main.go
 
-FROM alpine:latest
+FROM alpine:3.22
 
-WORKDIR /root/
-
-COPY --from=builder /app/main .
+COPY --from=builder /app/main /usr/local/bin/main
+USER nobody
 
 EXPOSE 8085
 
-CMD ["./main"]
+CMD ["/usr/local/bin/main"]
