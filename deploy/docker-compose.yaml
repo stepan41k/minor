@@ -3,6 +3,7 @@ services:
         build:
             context: ../frontend/ # Путь к папке с React проектом
             dockerfile: Dockerfile
+            target: dev
         container_name: minor-frontend
         restart: unless-stopped
         volumes:
@@ -129,7 +130,8 @@ services:
     message-cassandra-migrator:
         build:
             context: ../backend/services/message/
-            dockerfile: migrator.Dockerfile
+            dockerfile: Dockerfile
+            target: migrator
         container_name: minor-message-service-migrator
         environment:
             - CASSANDRA_HOSTS=cassandra
@@ -312,7 +314,8 @@ services:
     message-service:
         build:
             context: ../backend/services/message/
-            dockerfile: server.Dockerfile
+            dockerfile: Dockerfile
+            target: server
         container_name: minor-message-service
         # ports:
         #     - "8083:8083"
@@ -464,6 +467,7 @@ services:
 
     mailpit:
         image: axllent/mailpit:v1.27
+        container_name: minor-mailpit
         ports:
             - "127.0.0.1:8025:8025"
         networks:
