@@ -22,5 +22,5 @@ $(SERVICES):
 	@echo "---------------------------------------------------"
 	# @echo "Updating $(LIB) to $(VERSION) in $@..."
 	 # && go get $(LIB) 
-	@cd $@ && go mod tidy
+	@cd $@ && go get -u ./...
 	@echo "Done for $@"
