@@ -1,0 +1,7 @@
+http:
+  middlewares:
+    auth-verify:
+      forwardAuth:
+        address: "http://auth-service:8081/api/v1/auth/verify-internal"
+        authResponseHeaders:
+          - X-User-ID
