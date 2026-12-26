@@ -1,4 +1,4 @@
-LIB ?= github.com/sudo-odner/minor-shared
+# LIB ?= github.com/sudo-odner/minor-shared
 SERVICES := $(shell find .. -mindepth 2 -name "go.mod" -exec dirname {} \;)
 
 .PHONY: build stop log all update $(SERVICES)
@@ -20,6 +20,7 @@ update: $(SERVICES)
 
 $(SERVICES):
 	@echo "---------------------------------------------------"
-	@echo "Updating $(LIB) to $(VERSION) in $@..."
-	@cd $@ && go get $(LIB) && go mod tidy
+	# @echo "Updating $(LIB) to $(VERSION) in $@..."
+	 # && go get $(LIB) 
+	@cd $@ && go mod tidy
 	@echo "Done for $@"
