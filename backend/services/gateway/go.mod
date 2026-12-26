@@ -1,7 +1,6 @@
 module github.com/sudo-odner/minor/backend/services/gateway
 
 go 1.26.0
-toolchain go1.26.0
 
 require (
 	github.com/go-chi/chi v1.5.5

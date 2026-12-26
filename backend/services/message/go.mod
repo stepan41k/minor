@@ -2,8 +2,6 @@ module github.com/sudo-odner/minor/backend/services/message
 
 go 1.26.0
 
-toolchain go1.26.0
-
 require (
 	github.com/go-chi/chi/v5 v5.3.0
 	github.com/go-chi/render v1.0.3

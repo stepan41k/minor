@@ -2,8 +2,6 @@ module github.com/sudo-odner/minor/backend/services/upload
 
 go 1.26.0
 
-toolchain go1.26.0
-
 require github.com/minio/minio-go/v7 v7.0.66
 
 require (
