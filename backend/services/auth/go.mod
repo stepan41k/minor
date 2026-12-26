@@ -1,6 +1,8 @@
 module github.com/sudo-odner/minor/backend/services/auth
 
-go 1.26.0
+go 1.26.0 
+
+toolchain go1.26.11
 
 require (
 	github.com/go-chi/chi v1.5.5
