@@ -150,7 +150,7 @@ services:
             POSTGRES_PASSWORD: auth-service-master-key
             POSTGRES_DB: auth-service
         ports:
-            - "5432:5432"
+            - "5435:5432"
         volumes:
             - ./volumes/postgres_data/auth:/var/lib/postgresql/data:z
         networks:
@@ -536,10 +536,12 @@ services:
                 rtc:
                   tcp_port: 7881
                   udp_port: 7882
+                  use_external_ip: false
                   node_ip: ${LIVEKIT_NODE_IP:?set LIVEKIT_NODE_IP to client-reachable host IP}
                 keys:
                   "${LIVEKIT_API_KEY:-minor-local}": "${LIVEKIT_API_SECRET:?set LIVEKIT_API_SECRET to at least 32 characters}"
         ports:
+            - "7880:7880"
             - "7881:7881/tcp"
             - "7882:7882/udp"
         networks:
