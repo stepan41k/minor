@@ -1,0 +1,21 @@
+package auth
+
+import (
+	"context"
+	"errors"
+
+	"github.com/sudo-odner/minor/backend/services/auth/internal/lib/jwt"
+	"github.com/sudo-odner/minor/backend/services/auth/internal/models"
+)
+
+func (s *AuthService) VerifyToken(ctx context.Context, tokenStr string) (*models.Claims, error) {
+	claims, err := jwt.ValidateAccessToken(s.authConfig, tokenStr)
+	if err != nil {
+		if errors.Is(err, jwt.ErrExpiredToken) {
+			return nil, ErrExpiredToken
+		}
+		return nil, ErrInvalidToken
+	}
+    
+	return claims, nil
+}
